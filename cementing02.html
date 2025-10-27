@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cementing Solutions - Pacific FZE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a4d7d;
+            --secondary-blue: #2c5f8d;
+            --accent-orange: #e67e22;
+            --dark-gray: #2c3e50;
+            --light-gray: #ecf0f1;
+            --text-dark: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue) !important;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem !important;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-orange) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent-orange);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        /* Custom Mega Menu */
+        .nav-item.mega-menu {
+            position: relative;
+        }
+
+        .nav-item.mega-menu > .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .nav-item.mega-menu > .nav-link .menu-icon {
+            font-size: 0.7rem;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.mega-menu:hover > .nav-link .menu-icon {
+            opacity: 1;
+            transform: translateY(2px);
+        }
+
+        .mega-menu-content {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            padding: 2rem;
+            min-width: 600px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            z-index: 1000;
+        }
+
+        .nav-item.mega-menu:hover .mega-menu-content {
+            opacity: 1;
+            visibility: visible;
+            margin-top: 0.5rem;
+        }
+
+        .mega-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .mega-menu-item {
+            padding: 1rem;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .mega-menu-item:hover {
+            background: var(--light-gray);
+            border-left-color: var(--accent-orange);
+            transform: translateX(5px);
+        }
+
+        .mega-menu-icon {
+            font-size: 1.8rem;
+            color: var(--accent-orange);
+            width: 45px;
+            flex-shrink: 0;
+        }
+
+        .mega-menu-text h6 {
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+
+        .mega-menu-text p {
+            color: #666;
+            font-size: 0.85rem;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* Mobile mega menu */
+        @media (max-width: 991px) {
+            .mega-menu-content {
+                position: static;
+                transform: none;
+                min-width: 100%;
+                margin-top: 0.5rem;
+                padding: 1rem;
+                display: none;
+            }
+
+            .nav-item.mega-menu.active .mega-menu-content {
+                display: block;
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .mega-menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Page Header */
+        .page-header {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(26, 77, 125, 0.95), rgba(44, 95, 141, 0.9)), 
+                        url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1600') center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .page-header-content {
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .page-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .breadcrumb {
+            background: transparent;
+            padding: 0;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb-item {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .breadcrumb-item.active {
+            color: white;
+        }
+
+        .breadcrumb-item a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb-item a:hover {
+            color: var(--accent-orange);
+        }
+
+        /* Introduction Section */
+        .intro-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .intro-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .intro-title {
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 5rem 0;
+            background: var(--light-gray);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .product-card {
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .product-header {
+            background: var(--primary-blue);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .product-icon {
+            font-size: 3rem;
+            color: var(--accent-orange);
+            margin-bottom: 1rem;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .product-body {
+            padding: 2rem;
+            flex-grow: 1;
+        }
+
+        .product-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .product-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .product-features li:last-child {
+            border-bottom: none;
+        }
+
+        .product-features li i {
+            color: var(--accent-orange);
+            font-size: 0.9rem;
+        }
+
+        /* Applications Section */
+        .applications-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .application-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .application-card {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-left: 4px solid var(--accent-orange);
+            transition: all 0.3s ease;
+        }
+
+        .application-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .application-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .application-title {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .application-text {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Technical Data Section */
+        .technical-section {
+            padding: 5rem 0;
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .technical-section .section-title {
+            color: white;
+        }
+
+        .technical-section .section-subtitle {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .data-table {
+            background: white;
+            color: var(--text-dark);
+            margin-top: 3rem;
+            overflow-x: auto;
+        }
+
+        .data-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: var(--secondary-blue);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .data-table tr:hover {
+            background: var(--light-gray);
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-orange);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .benefit-title {
+            font-size: 1.2rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-text {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--accent-orange), #d35400);
+            padding: 5rem 0;
+            color: white;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .btn-cta {
+            background: white;
+            color: var(--accent-orange);
+            padding: 1rem 2.5rem;
+            border: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-cta:hover {
+            background: var(--light-gray);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-gray);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer h5 {
+            color: var(--accent-orange);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-orange);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-orange);
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.5rem;
+            }
+
+            .page-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .intro-title {
+                font-size: 1.8rem;
+            }
+
+            .cta-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">PACIFIC FZE</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item mega-menu">
+                        <a class="nav-link" href="#" id="products-link">
+                            Products
+                            <span class="menu-icon"><i class="fas fa-grip-vertical"></i></span>
+                        </a>
+                        <div class="mega-menu-content">
+                            <div class="mega-menu-grid">
+                                <a href="cementing.html" class="mega-menu-item">
+                                    <div class="mega-menu-icon">
+                                        <i class="fas fa-flask"></i>
+                                    </div>
+                                    <div class="mega-menu-text">
+                                        <h6>Cementing Solutions</h6>
+                                        <p>Advanced fluid loss additives, dispersants, and retarders for optimal cementing operations</p>
+                                    </div>
+                                </a>
+                                <a href="#" class="mega-menu-item">
+                                    <div class="mega-menu-icon">
+                                        <i class="fas fa-oil-can"></i>
+                                    </div>
+                                    <div class="mega-menu-text">
+                                        <h6>Production Chemicals</h6>
+                                        <p>Cost-effective products to reduce operational costs and enhance safety</p>
+                                    </div>
+                                </a>
+                                <a href="#" class="mega-menu-item">
+                                    <div class="mega-menu-icon">
+                                        <i class="fas fa-tint"></i>
+                                    </div>
+                                    <div class="mega-menu-text">
+                                        <h6>Drilling Fluids</h6>
+                                        <p>Premium materials for formulating high-performance oilfield drilling muds</p>
+                                    </div>
+                                </a>
+                                <a href="#" class="mega-menu-item">
+                                    <div class="mega-menu-icon">
+                                        <i class="fas fa-fire"></i>
+                                    </div>
+                                    <div class="mega-menu-text">
+                                        <h6>Stimulation Chemicals</h6>
+                                        <p>Proven chemicals designed for optimal and economical performance</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#process">Process</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                        <li class="breadcrumb-item"><a href="#">Products</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Cementing Solutions</li>
+                    </ol>
+                </nav>
+                <h1 class="page-title">Cementing Solutions</h1>
+                <p class="page-subtitle">Premium quality cementing additives for superior well integrity and zonal isolation</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="intro-section">
+        <div class="container">
+            <div class="intro-content">
+                <h2 class="intro-title">Advanced Cementing Chemical Solutions</h2>
+                <p class="intro-text">
+                    Pacific FZE offers a comprehensive range of cementing chemicals designed to meet the demanding requirements of modern oil and gas operations. Our cementing additives are formulated using advanced chemistry and cutting-edge technology to ensure superior performance in various downhole conditions. From primary cementing to remedial operations, our solutions provide reliable zonal isolation, prevent fluid migration, and enhance well integrity throughout the life of the well.
+                </p>
+                <p class="intro-text">
+                    With extensive experience in the oilfield chemical industry, we understand the critical role that cementing plays in well construction and integrity. Our products are manufactured to the highest quality standards and have been proven effective in challenging environments across the Middle East, Africa, and CIS regions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <h2 class="section-title">Our Cementing Products</h2>
+            <p class="section-subtitle">Specialized additives for optimal cementing performance</p>
+            
+            <div class="row g-4">
+                <!-- Fluid Loss Additives -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-icon">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <h3 class="product-title">Fluid Loss Additives</h3>
+                        </div>
+                        <div class="product-body">
+                            <p class="product-description">
+                                Control filtration rate and prevent excessive fluid loss to permeable formations with our advanced fluid loss additives.
+                            </p>
+                            <ul class="product-features">
+                                <li><i class="fas fa-check"></i> Synthetic polymer-based formulations</li>
+                                <li><i class="fas fa-check"></i> Temperature stability up to 350°F</li>
+                                <li><i class="fas fa-check"></i> Compatible with various cement systems</li>
+                                <li><i class="fas fa-check"></i> Prevents formation damage</li>
+                                <li><i class="fas fa-check"></i> Low dosage requirements</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dispersants -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-icon">
+                                <i class="fas fa-water"></i>
+                            </div>
+                            <h3 class="product-title">Dispersants</h3>
+                        </div>
+                        <div class="product-body">
+                            <p class="product-description">
+                                Improve cement slurry rheology and reduce pumping pressures with our high-performance dispersants.
+                            </p>
+                            <ul class="product-features">
+                                <li><i class="fas fa-check"></i> Polynaphthalene sulfonate based</li>
+                                <li><i class="fas fa-check"></i> Reduces slurry viscosity</li>
+                                <li><i class="fas fa-check"></i> Enhances flow properties</li>
+                                <li><i class="fas fa-check"></i> Suitable for high-density slurries</li>
+                                <li><i class="fas fa-check"></i> Temperature resistant up to 400°F</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Retarders -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h3 class="product-title">Retarders</h3>
+                        </div>
+                        <div class="product-body">
+                            <p class="product-description">
+                                Control cement setting times with our precise retarders designed for various temperature conditions.
+                            </p>
+                            <ul class="product-features">
+                                <li><i class="fas fa-check"></i> Organic acid formulations</li>
+                                <li><i class="fas fa-check"></i> Extended pumping times</li>
+                                <li><i class="fas fa-check"></i> Temperature range 150-450°F</li>
+                                <li><i class="fas fa-check"></i> Predictable performance</li>
+                                <li><i class="fas fa-check"></i> Compatible with other additives</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spacers -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-icon">
+                                <i class="fas fa-arrows-alt-h"></i>
+                            </div>
+                            <h3 class="product-title">Spacers</h3>
+                        </div>
+                        <div class="product-body">
+                            <p class="product-description">
+                                Efficiently separate drilling fluids from cement slurries with our specialized spacer systems.
+                            </p>
+                            <ul class="product-features">
+                                <li><i class="fas fa-check"></i> Water and oil-based formulations</li>
+                                <li><i class="fas fa-check"></i> Excellent mud removal</li>
+                                <li><i class="fas fa-check"></i> Prevents contamination</li>
+                                <li><i class="fas fa-check"></i> Adjustable density range</li>
+                                <li><i class="fas fa-check"></i> Enhanced cement bonding</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Extenders -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-icon">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                            </div>
+                            <h3 class="product-title">Extenders</h3>
+                        </div>
+                        <div class="product-body">
+                            <p class="product-description">
+                                Reduce cement slurry density while maintaining performance with our lightweight extenders.
+                            </p>
+                            <ul class="product-features">
+                                <li><i class="fas fa-check"></i> Bentonite and pozzolan based</li>
+                                <li><i class="fas fa-check"></i> Density reduction to 10 ppg</li>
+                                <li><i class="fas fa-check"></i> Cost-effective solutions</li>
+                                <li><i class="fas fa-check"></i> Maintains compressive strength</li>
+                                <li><i class="fas fa-check"></i> Ideal for lost circulation zones</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accelerators -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h3 class="product-title">Accelerators</h3>
+                        </div>
+                        <div class="product-body">
+                            <p class="product-description">
+                                Speed up cement setting time and early strength development with our effective accelerators.
+                            </p>
+                            <ul class="product-features">
+                                <li><i class="fas fa-check"></i> Calcium chloride based</li>
+                                <li><i class="fas fa-check"></i> Rapid strength development</li>
+                                <li><i class="fas fa-check"></i> Reduced waiting on cement</li>
+                                <li><i class="fas fa-check"></i> Low temperature applications</li>
+                                <li><i class="fas fa-check"></i> Compatible with most cements</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications Section -->
+    <section class="applications-section">
+        <div class="container">
+            <h2 class="section-title">Applications</h2>
+            <p class="section-subtitle">Versatile solutions for diverse cementing operations</p>
+            
+            <div class="application-grid">
+                <div class="application-card">
+                    <div class="application-icon">
+                        <i class="fas fa-oil-well"></i>
+                    </div>
+                    <h3 class="application-title">Primary Cementing</h3>
+                    <p class="application-text">
+                        Complete solutions for casing cementing including surface, intermediate, and production strings with optimized slurry designs for various well conditions.
+                    </p>
+                </div>
+                
+                <div class="application-card">
+                    <div class="application-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="application-title">Remedial Cementing</h3>
+                    <p class="application-text">
+                        Specialized products for squeeze cementing, plug back operations, and well abandonment with enhanced placement and sealing capabilities.
+                    </p>
+                </div>
+                
+                <div class="application-card">
+                    <div class="application-icon">
+                        <i class="fas fa-temperature-high"></i>
+                    </div>
+                    <h3 class="application-title">High-Temperature Wells</h3>
+                    <p class="application-text">
+                        Thermally stable additives designed for HP/HT applications maintaining performance in extreme downhole conditions up to 450°F.
+                    </p>
+                </div>
+                
+                <div class="application-card">
+                    <div class="application-icon">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <h3 class="application-title">Water-Based Systems</h3>
+                    <p class="application-text">
+                        Environmentally friendly water-based cementing solutions compatible with various water qualities and formation conditions.
+                    </p>
+                </div>
+                
+                <div class="application-card">
+                    <div class="application-icon">
+                        <i class="fas fa-weight"></i>
+                    </div>
+                    <h3 class="application-title">Lightweight Cementing</h3>
+                    <p class="application-text">
+                        Low-density cement systems for weak formations and lost circulation zones with extended additives for optimal performance.
+                    </p>
+                </div>
+                
+                <div class="application-card">
+                    <div class="application-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="application-title">Salt-Saturated Systems</h3>
+                    <p class="application-text">
+                        Specialized additives for salt-saturated cement slurries used in salt dome drilling and formations with high salinity.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Data Section -->
+    <section class="technical-section">
+        <div class="container">
+            <h2 class="section-title">Technical Specifications</h2>
+            <p class="section-subtitle">Performance parameters and application guidelines</p>
+            
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product Type</th>
+                            <th>Temperature Range</th>
+                            <th>Dosage Range</th>
+                            <th>Key Features</th>
+                            <th>Applications</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Fluid Loss Additives</td>
+                            <td>150-350°F (65-175°C)</td>
+                            <td>0.1-3.0% BWOC</td>
+                            <td>Reduces API fluid loss to <50cc/30min</td>
+                            <td>Primary cementing, squeeze jobs</td>
+                        </tr>
+                        <tr>
+                            <td>Dispersants</td>
+                            <td>150-400°F (65-205°C)</td>
+                            <td>0.1-2.0% BWOC</td>
+                            <td>Reduces PV by 30-50%</td>
+                            <td>Long cement strings, high-angle wells</td>
+                        </tr>
+                        <tr>
+                            <td>Retarders</td>
+                            <td>150-450°F (65-230°C)</td>
+                            <td>0.1-3.0% BWOC</td>
+                            <td>Extends thickening time 4-12 hours</td>
+                            <td>Deep wells, high-temperature applications</td>
+                        </tr>
+                        <tr>
+                            <td>Spacers</td>
+                            <td>Ambient</td>
+                            <td>100-500 bbl</td>
+                            <td>Density 8.5-16.0 ppg</td>
+                            <td>All cementing operations</td>
+                        </tr>
+                        <tr>
+                            <td>Extenders</td>
+                            <td>150-350°F (65-175°C)</td>
+                            <td>1-35% BWOC</td>
+                            <td>Reduces density to 10-13 ppg</td>
+                            <td>Lost circulation, weak formations</td>
+                        </tr>
+                        <tr>
+                            <td>Accelerators</td>
+                            <td>40-150°F (4-65°C)</td>
+                            <td>1-4% BWOC</td>
+                            <td>Reduces setting time by 50%</td>
+                            <td>Low temperature wells, surface casing</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <h2 class="section-title">Key Benefits</h2>
+            <p class="section-subtitle">Why choose Pacific FZE cementing solutions</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="benefit-title">Enhanced Well Integrity</h3>
+                    <p class="benefit-text">Superior zonal isolation and long-term wellbore stability throughout the life of the well</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="benefit-title">Custom Solutions</h3>
+                    <p class="benefit-text">Tailored formulations to meet specific well conditions and operational requirements</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 class="benefit-title">Quality Assured</h3>
+                    <p class="benefit-text">ISO certified manufacturing processes with rigorous quality control standards</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3 class="benefit-title">Cost Effective</h3>
+                    <p class="benefit-text">Optimized formulations providing excellent performance at competitive prices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">Need Technical Support?</h2>
+            <p class="cta-subtitle">Our experts are ready to help with your cementing challenges</p>
+            <a href="index.html#contact" class="btn-cta">
+                <i class="fas fa-envelope me-2"></i>
+                Contact Our Team
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5>PACIFIC FZE</h5>
+                    <p class="mb-3">Your trusted partner in oil field chemical solutions, delivering quality and innovation since 2013.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Products</h5>
+                    <ul class="footer-links">
+                        <li><a href="cementing.html">Cementing</a></li>
+                        <li><a href="#">Production</a></li>
+                        <li><a href="#">Drilling Fluids</a></li>
+                        <li><a href="#">Stimulation</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#process">Our Process</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">News</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <h5>Contact Information</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Sharjah, United Arab Emirates</li>
+                        <li><i class="fas fa-phone me-2"></i> +971 XXX XXXX</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@pacificfze.com</li>
+                        <li><i class="fas fa-clock me-2"></i> 24/7 Customer Support</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Pacific FZE. All rights reserved. | Designed for Excellence in Oil Field Chemicals</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.15)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 15px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Mobile mega menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const productsLink = document.getElementById('products-link');
+            const megaMenu = document.querySelector('.nav-item.mega-menu');
+            
+            // Check if we're on mobile
+            function isMobile() {
+                return window.innerWidth <= 991;
+            }
+            
+            // Toggle mega menu on mobile
+            productsLink.addEventListener('click', function(e) {
+                if (isMobile()) {
+                    e.preventDefault();
+                    megaMenu.classList.toggle('active');
+                }
+            });
+            
+            // Close mega menu when clicking outside on mobile
+            document.addEventListener('click', function(e) {
+                if (isMobile() && !megaMenu.contains(e.target)) {
+                    megaMenu.classList.remove('active');
+                }
+            });
+            
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                if (!isMobile()) {
+                    megaMenu.classList.remove('active');
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.product-card, .application-card, .benefit-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
